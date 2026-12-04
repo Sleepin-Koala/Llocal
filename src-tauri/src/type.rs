@@ -1,4 +1,6 @@
+use rodio::MixerDeviceSink;
 use serde::Serialize;
+use rodio::Player;
 
 #[derive(Debug, Serialize)]
 pub struct TrackMetadata {
@@ -20,4 +22,9 @@ pub struct TrackItem {
     pub duration_secs: i64,
     pub file_path: String,
     pub artwork_path: Option<String>, // Vient de la table `albums`
+}
+
+pub struct AudioState {
+    pub sink : MixerDeviceSink,
+   pub(crate) player : Player,
 }
