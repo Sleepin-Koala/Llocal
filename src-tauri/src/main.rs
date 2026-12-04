@@ -1,6 +1,9 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+pub mod AudioEngine;
+
+
 fn main() {
-    music_app_lib::run()
+    music_app_lib::run();
 }

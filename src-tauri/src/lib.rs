@@ -1,9 +1,10 @@
-use std::path::{Path, PathBuf};
+use std::path::{PathBuf};
 
-use rusqlite::{Connection , params};
+use rusqlite::{params};
 use walkdir::WalkDir;
 pub mod r#type;
-use crate::{database::{create_database, get_all_tracks, get_or_create_album}, r#type::{TrackItem, TrackMetadata}};
+mod AudioEngine;
+use crate::{AudioEngine::play_music, database::{create_database, get_all_tracks, get_or_create_album}, r#type::{TrackItem, TrackMetadata}};
 use lofty::{
     file::{AudioFile, TaggedFileExt},
     probe::Probe,
@@ -38,8 +39,6 @@ fn scan_folder(path: &str , app : AppHandle) -> Result<Vec<TrackItem>, String> {
                     if let Some(track) = extract_metadata(file_path , &app)? {
                         let id = Uuid::new_v4();
                         let album_id = get_or_create_album(&conn, &track.album, &track.artist , &track.artwork_path)?;
-
-                        
 
                         conn.execute(
                             "INSERT OR IGNORE INTO tracks (id , title, artist, album_id, duration_secs, file_path)
@@ -82,7 +81,7 @@ fn extract_metadata(path: &std::path::Path , app : &AppHandle) -> Result<Option<
             .and_then(|t| t.album().map(|s| s.to_string()))
             .unwrap_or_else(|| "Album inconnu".to_string());
 
-        let mut artwork_path = String::new();
+        let mut artwork_path: Option<String> = None;
 
 
 
@@ -97,7 +96,7 @@ fn extract_metadata(path: &std::path::Path , app : &AppHandle) -> Result<Option<
 
             std::fs::write(&file_path, data).map_err(|e| e.to_string())?;
 
-            artwork_path = file_path.to_string_lossy().to_string();
+            artwork_path = Some(file_path.to_string_lossy().to_string());
         }
 
 
@@ -109,7 +108,8 @@ fn extract_metadata(path: &std::path::Path , app : &AppHandle) -> Result<Option<
         album,
         duration_secs: p.duration().as_secs(),
         file_path: path.to_string_lossy().to_string(),
-        artwork_path: artwork_path.to_string()}))
+        artwork_path
+    }))
     } else {
         // 4. Obligatoire : que renvoyer si tagged_file.read().ok() vaut None ?
         Ok(None)
@@ -122,7 +122,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![scan_folder])
+        .invoke_handler(tauri::generate_handler![scan_folder , play_music])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

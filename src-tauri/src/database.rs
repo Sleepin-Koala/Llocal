@@ -7,7 +7,7 @@ pub fn get_or_create_album(
     conn: &Connection,
     title: &str,
     artist: &str,
-    artwork_path: &str
+    artwork_path: &Option<String>
 ) -> Result<Option<String>, String> {
     if title.trim().is_empty() {
         return Ok(None);

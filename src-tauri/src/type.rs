@@ -7,7 +7,7 @@ pub struct TrackMetadata {
     pub album: String,
     pub duration_secs: u64,
     pub file_path: String,
-    pub artwork_path : String
+    pub artwork_path : Option<String>
 }
 
 #[derive(serde::Serialize)]

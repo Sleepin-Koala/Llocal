@@ -23,10 +23,18 @@
         "enable": true,
         "scope": [
           "$APPDATA/**",
-          "$AUDIO/**"
+          "$AUDIO/**",
+          "**/*"
         ]
       },
-      "csp": null
+      "csp": {
+        "default-src": "'self' customprotocol: asset:",
+        "connect-src": "ipc: http://ipc.localhost asset: http://asset.localhost",
+        "font-src": ["https://fonts.gstatic.com"],
+        "img-src": "'self' asset: http://asset.localhost blob: data:",
+        "media-src": "'self' asset: http://asset.localhost",
+        "style-src": "'unsafe-inline' 'self' https://fonts.googleapis.com"
+      }
     }
   },
   "bundle": {
