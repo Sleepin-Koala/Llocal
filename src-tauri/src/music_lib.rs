@@ -1,4 +1,6 @@
-use crate::r#type::{TrackItem , TrackMetadata};
+use crate::{database::{create_database, get_all_tracks, get_or_create_album}, r#type::{TrackItem , TrackMetadata}};
+
+
 use uuid::Uuid;
 use walkdir::WalkDir;
 use lofty::{
@@ -7,8 +9,9 @@ use lofty::{
     tag::Accessor,
 };
 use rusqlite::{params};
-use tauri::{AppHandle, Manager, State};
-use std::{fs::File, io::BufReader, path::PathBuf};
+use tauri::{AppHandle, Manager};
+use std::{path::PathBuf};
+
 
 
 fn get_app_data(app : &AppHandle) -> Result<PathBuf , String>{
@@ -19,7 +22,7 @@ fn get_app_data(app : &AppHandle) -> Result<PathBuf , String>{
 
 
 #[tauri::command]
-fn scan_folder(path: &str , app : AppHandle) -> Result<Vec<TrackItem>, String> {
+pub fn scan_folder(path: &str , app : AppHandle) -> Result<Vec<TrackItem>, String> {
     let extensions = ["mp3", "flac", "wav", "ogg", "m4a"];
     let conn = create_database()?;
 

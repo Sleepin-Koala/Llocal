@@ -80,10 +80,6 @@ export function Sidebar({currentPath} : SidebarProps) {
         </ul>
       </nav>
 
-      <div className="bg-amber-400 p-4 " onClick={()=>run_music()}>
-        rrr
-      </div>
-
 
     </aside>
   );

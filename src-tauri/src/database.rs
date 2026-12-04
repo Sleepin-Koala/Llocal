@@ -1,6 +1,5 @@
 use rusqlite::{Connection, params};
 use uuid::Uuid;
-
 use crate::r#type::TrackItem;
 
 pub fn get_or_create_album(
@@ -94,7 +93,6 @@ pub fn create_database() -> Result<Connection, String> {
 
     Ok(conn)
 }
-
 
 pub fn get_all_tracks(conn: &Connection) -> Result<Vec<TrackItem>, String> {
     let mut stmt = conn

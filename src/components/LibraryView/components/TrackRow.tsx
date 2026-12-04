@@ -73,7 +73,6 @@ export const TrackRow: React.FC<TrackRowProps> = ({
             title="Options"
             type="button"
           >
-
           </button>
         </div>
       </td>

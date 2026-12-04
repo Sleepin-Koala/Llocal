@@ -65,11 +65,19 @@ pub fn set_speed(state: State<'_, Mutex<AudioState>>, speed: f32) {
 }
 
 #[tauri::command]
+pub fn get_position(state: State<'_, Mutex<AudioState>>) -> f64 {
+    let audio = state.lock().unwrap();
+    return audio.player.get_pos().as_secs_f64();
+}
+
+#[tauri::command]
 pub fn skip_current(state: State<'_, Mutex<AudioState>>) {
     let audio = state.lock().unwrap();
     // Passe immédiatement au morceau suivant dans la file (si append() a été appelé plusieurs fois)
     audio.player.skip_one();
 }
+
+
 
 #[tauri::command]
 pub fn get_player_status(state: State<'_, Mutex<AudioState>>) -> serde_json::Value {

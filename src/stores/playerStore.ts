@@ -9,7 +9,7 @@ interface PlayerStoreProps {
   volume: number;
 
   set_current_track: (track: TrackItem) => void;
-  set_is_playing: (value: boolean) => void;
+  toggle_is_playing: () => void;
   set_current_time: (value: number) => void;
   set_duration: (value: number) => void;
   set_volume: (value: number) => void;
@@ -26,11 +26,12 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
     set({
       current_track: track,
       current_time: 0,
-      is_playing: false,
+      duration : track.duration_secs,
+      is_playing: true
     }),
 
-  set_is_playing: (value) =>
-    set({ is_playing: value }),
+  toggle_is_playing: () =>
+    set((state) => ({ is_playing: !state.is_playing })),
 
   set_current_time: (value) =>
     set({ current_time: value }),

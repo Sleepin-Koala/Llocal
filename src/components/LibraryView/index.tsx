@@ -2,16 +2,15 @@ import { TracksStore } from '../../stores/music';
 import { usePlayerStore } from '../../stores/playerStore';
 import { TrackRow } from './components/TrackRow';
 import { TrackTableProps } from './types/types';
+import { HandlePlay } from '../../services/handlers';
 
-
-export default function TrackTable({
+function TrackTable({
+  tracks,
   onOpenOptions = () => { },
+  onPlay
+
 }: TrackTableProps) {
 
-  const tracks = TracksStore((p) => p.musics)
-  const {set_current_track , current_track} = usePlayerStore()
-
-  
 
   return (
     <div className="flex-1 overflow-y-auto mt-space-xs pr-1 scroll-smooth select-none relative z-10">
@@ -40,8 +39,8 @@ export default function TrackTable({
             <TrackRow
               key={track.title}
               track={track}
-              isActive={track.id === current_track?.id}
-              onPlay={()=>{set_current_track(track);}}
+              isActive={false}
+              onPlay={onPlay}
               onOpenOptions={onOpenOptions}
             />
           ))}
@@ -52,3 +51,14 @@ export default function TrackTable({
 
 }
 
+
+
+export default function LibraryView() {
+  const tracks = TracksStore((p) => p.musics)
+
+  return (
+    <TrackTable tracks={tracks} onPlay={HandlePlay} />
+  )
+
+
+} 
