@@ -1,22 +1,21 @@
 import React from 'react';
 import { TrackRowProps } from '../types/types';
+import { convertFileSrc } from '@tauri-apps/api/core';
+import { formatDuration } from '../../../utils/format';
 
 export const TrackRow: React.FC<TrackRowProps> = ({
   track,
-  isActive = false,
+  isActive ,
   onPlay,
-  onToggleFavorite,
   onOpenOptions,
 }) => {
-  const handleFavoriteClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    onToggleFavorite?.(track.file_path);
-  };
+
 
   const handleOptionsClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     onOpenOptions?.(track);
   };
+
 
   return (
     <tr
@@ -25,11 +24,12 @@ export const TrackRow: React.FC<TrackRowProps> = ({
         isActive ? 'bg-surface-container/30 text-primary' : ''
       }`}
     >
-      {/* Pochette (ou icône musicale par défaut si absente de la struct Rust) */}
       <td className="text-center p-1 w-12">
         <div className="w-9 h-9 rounded overflow-hidden bg-surface-container-high relative shadow-sm mx-auto flex items-center justify-center">
             <span className="material-symbols-outlined text-[18px] text-outline">
-              music_note
+              {track.artwork_path ? <img  height={64} width={64} src={convertFileSrc(track.artwork_path)}/> : 
+              <canvas height={64} width={64}></canvas>}
+              
             </span>
         </div>
       </td>
@@ -61,7 +61,7 @@ export const TrackRow: React.FC<TrackRowProps> = ({
 
       {/* Durée formatée depuis duration_secs */}
       <td className="text-right pr-4 font-mono-metric text-mono-metric text-outline group-hover:text-on-surface">
-        {(track.duration_secs)}
+        {formatDuration(track.duration_secs)}
       </td>
 
       {/* Actions */}
@@ -73,9 +73,7 @@ export const TrackRow: React.FC<TrackRowProps> = ({
             title="Options"
             type="button"
           >
-            <span className="material-symbols-outlined text-[16px]">
-              more_horiz
-            </span>
+
           </button>
         </div>
       </td>

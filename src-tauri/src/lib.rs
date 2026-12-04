@@ -1,10 +1,11 @@
-use std::path::{PathBuf};
+use std::{fs::File, io::BufReader, path::PathBuf};
 
+use rodio::{MixerDeviceSink, Player};
 use rusqlite::{params};
 use walkdir::WalkDir;
 pub mod r#type;
 mod AudioEngine;
-use crate::{AudioEngine::play_music, database::{create_database, get_all_tracks, get_or_create_album}, r#type::{TrackItem, TrackMetadata}};
+use crate::{AudioEngine::{}, database::{create_database, get_all_tracks, get_or_create_album}, r#type::{TrackItem, TrackMetadata}};
 use lofty::{
     file::{AudioFile, TaggedFileExt},
     probe::Probe,
@@ -13,8 +14,8 @@ use lofty::{
 
 use uuid::Uuid;
 pub mod r#database;
-use tauri::{AppHandle, Manager};
-
+use tauri::{AppHandle, Manager, State};
+use std::sync::Mutex;
 
 fn get_app_data(app : &AppHandle) -> Result<PathBuf , String>{
     let path = app.path().app_data_dir().map_err(|e| e.to_string())?;
@@ -117,12 +118,36 @@ fn extract_metadata(path: &std::path::Path , app : &AppHandle) -> Result<Option<
 }
 
 
+pub struct AudioState {
+    sink : MixerDeviceSink,
+   player : Player,
+}
+
+
+#[tauri::command]
+fn play_music(state: State<'_, Mutex<AudioState>>) {
+    let audio = state.lock().unwrap();
+    let file = File::open("a lot.mp3").expect("erreur de fichier");
+    let source = rodio::Decoder::new(BufReader::new(file)).expect("erreur decodeur");
+    audio.player.append(source);
+    audio.player.play();
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+
+    let sink:MixerDeviceSink = rodio::DeviceSinkBuilder::open_default_sink().expect("no audio sink declared");
+    let player: Player = Player::connect_new(&sink.mixer());
+    let engine: AudioState = AudioState {
+        sink,
+        player,
+    };
+
     tauri::Builder::default()
+    .manage(Mutex::new(engine))
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![scan_folder , play_music])
+        .invoke_handler(tauri::generate_handler![scan_folder,play_music])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

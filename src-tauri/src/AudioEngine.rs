@@ -1,16 +1,17 @@
-use uuid::Uuid;
+use rodio::{MixerDeviceSink , Player};
+use tauri::State;
 use std::io::BufReader;
 use std::fs::File;
+use std::sync::Mutex;
 
+use crate::AudioState;
 
 
 #[tauri::command]
-pub fn play_music(){
-
-    let my_sink = rodio::DeviceSinkBuilder::open_default_sink().expect("no audio sink declared");
-    let buf = BufReader::new(File::open("a lot.mp3").expect("erreur de fichier"));
-    let player = rodio::play(&my_sink.mixer(), buf).expect("erreur lors de la lecture de la musique");
-    std::thread::sleep(std::time::Duration::from_secs(5));
-
-    
+fn play_music(state: State<'_, Mutex<AudioState>>) {
+    let audio = state.lock().unwrap();
+    let file = File::open("a lot.mp3").expect("erreur de fichier");
+    let source = rodio::Decoder::new(BufReader::new(file)).expect("erreur decodeur");
+    audio.player.append(source);
+    audio.player.play();
 }

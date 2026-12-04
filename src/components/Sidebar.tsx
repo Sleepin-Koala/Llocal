@@ -4,10 +4,12 @@ import {
   Library,
   ListMusic,
   Settings,
-  type LucideIcon,
 } from "lucide-react";
-import { Dispatch, SetStateAction } from "react";
-import { NavigationPath } from "../../App";
+import { useNavigate } from "react-router";
+import { NavigationPath, getCoreStore } from "../stores/core";
+import { handleNavigation } from "../utils/navigation";
+import { invoke } from '@tauri-apps/api/core';
+
 
 
 
@@ -21,7 +23,7 @@ export interface SidebarProps {
 }
 
 
-export function Sidebar({currentPath , navigation} : SidebarProps) {
+export function Sidebar({currentPath} : SidebarProps) {
   const NAV_ITEMS = [
   { section: NavigationPath.home, label: "Home", icon: Home },
   { section: NavigationPath.Library, label: "Library", icon: Library },
@@ -29,6 +31,14 @@ export function Sidebar({currentPath , navigation} : SidebarProps) {
   { section: NavigationPath.analytics, label: "Analytics", icon: ChartNoAxesColumn },
   { section: NavigationPath.settings, label: "Settings", icon: Settings },
 ];
+
+
+  const navigate = useNavigate();
+  const pathsetter = getCoreStore((p)=>p.setCurrentPath);
+  const run_music = async ()=> {
+    await invoke("play_music");
+  }
+  
 
   return (
     <aside className="flex flex-col min-h-0 pt-(--space-6) pb-(--space-6) pr-(--space-4) pl-[var(--space-6)] bg-[var(--color-bg)] border-r border-solid border-r-[var(--color-border-subtle)]">
@@ -49,7 +59,7 @@ export function Sidebar({currentPath , navigation} : SidebarProps) {
           {NAV_ITEMS.map((item) => {
             const isActive = item.section === currentPath;
             return (
-              <li key={item.section} onClick={()=>navigation(item.section)}>
+              <li key={item.section} onClick={()=>handleNavigation(item.section , navigate , pathsetter)}>
                 <a
                   className="relative flex items-center gap-(--space-3) min-h-8.5 px-(--space-3) rounded-sm text-(--color-text-secondary) transition-[color,background-color] duration-200 ease-in-out 
                              hover:text-(--color-text-primary) hover:bg-(--color-surface) 
@@ -69,6 +79,12 @@ export function Sidebar({currentPath , navigation} : SidebarProps) {
           })}
         </ul>
       </nav>
+
+      <div className="bg-amber-400 p-4 " onClick={()=>run_music()}>
+        rrr
+      </div>
+
+
     </aside>
   );
 }

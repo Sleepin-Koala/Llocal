@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FolderOpen } from "lucide-react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { invoke } from '@tauri-apps/api/core';
-import { Track } from "../types/Track";
+import { TrackItem } from "../types/Track";
 import { TracksStore } from "../stores/music";
 
 
@@ -17,13 +17,12 @@ export function FirstTimeView() {
     try {
       const path = await open({ directory: true, multiple: false});
       if (path) {
-        const list_tracks : Track[] = await invoke("scan_folder", { path : path });
+        const list_tracks : TrackItem[] = await invoke("scan_folder", {path :path });
         Tracks.updateMusics(list_tracks)
-        
+        console.log(Tracks)
       }
     } catch (e){
-      setError("Impossible d'ouvrir le sélecteur de dossier.");
-      console.log(e)
+      setError(String(e));
     }
   };
 

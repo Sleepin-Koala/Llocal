@@ -1,18 +1,18 @@
 
 import { create } from 'zustand'
-import { Track } from '../types/Track'
+import { TrackItem } from '../types/Track'
 
 
 
 interface CurrentMusic {
-    musics : Track[]
-    updateMusics : (musics_list: Track[])=> void
+    musics : TrackItem[]
+    updateMusics : (musics_list: TrackItem[])=> void
 }
 
 
 export const TracksStore = create<CurrentMusic>((set)=>({
     musics: [],
-    updateMusics: (musics_list: Track[]) => set({"musics": musics_list})
+    updateMusics: (musics_list: TrackItem[]) => set({"musics": musics_list})
 }))
 
 
