@@ -10,6 +10,7 @@ import { useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
 export function AppLayout() {
+  console.log("App layout a change")
   const { current_path, setCurrentPath } = getCoreStore();
   const AudioStore = usePlayerStore();
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ export function AppLayout() {
 
       {/* player bar */}
       <PlayerBar onTogglePlay={HandleTogglePlay} isPlaying={AudioStore.is_playing} duration={AudioStore.duration} 
-      current_time={AudioStore.current_time} onChangeVolume={handleVolumeChange} volume={AudioStore.volume}/>
+      current_time={AudioStore.current_time}/>
 
 
 
