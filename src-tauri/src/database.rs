@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use rusqlite::{Connection, params};
 use uuid::Uuid;
 use crate::r#type::TrackItem;
@@ -34,8 +36,9 @@ pub fn get_or_create_album(
     Ok(Some(album_id))
 }
 
-pub fn create_database() -> Result<Connection, String> {
-    let conn = Connection::open("music.db").map_err(|e| e.to_string())?;
+pub fn create_database(app_data_path: &str) -> Result<Connection, String> {
+    const FILEPATH: &str = "music.db";
+    let conn = Connection::open(Path::new(app_data_path).join(FILEPATH)).map_err(|e| e.to_string())?;
 
     // Activer les clés étrangères
     conn.execute("PRAGMA foreign_keys = ON", [])
