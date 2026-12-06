@@ -13,7 +13,7 @@ export function TopBar() {
           aria-hidden="true"
         />
         <input
-          className="w-full min-w-0 border-none bg-none outline-none text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] [&::-webkit-search-cancel-button]:appearance-none"
+          className="w-full min-w-0 border-none bg-transparent outline-none text-(length:--text-sm) text-(--color-text-primary) placeholder:text-(--color-text-muted) [&::-webkit-search-cancel-button]:appearance-none"
           type="search"
           placeholder="Search tracks, albums, artists"
           aria-label="Search the library"
@@ -22,12 +22,11 @@ export function TopBar() {
 
       {/* Aside Section */}
       <div className="flex items-center gap-[var(--space-4)]">
-        <p className="flex items-center gap-[var(--space-2)] font-[var(--font-mono)] text-[var(--text-2xs)] tracking-[0.04em] text-[var(--color-text-muted)] whitespace-nowrap" aria-live="polite">
+        <p className="flex items-center gap-[var(--space-2)] font-(family-name:--font-mono) text-(length:--text-2xs) tracking-[0.04em] text-[var(--color-text-muted)] whitespace-nowrap" aria-live="polite">
           <span
-            className={`w-[5px] h-[5px] rounded-full aria-hidden="true bg-[var(--color-success)]"
-            }`}
+            className="w-[5px] h-[5px] rounded-full bg-[var(--color-success)]"
+            aria-hidden="true"
           />
-          {"statusText"}
         </p>
       </div>
     </header>

@@ -35,9 +35,7 @@ export function Sidebar({currentPath} : SidebarProps) {
 
   const navigate = useNavigate();
   const pathsetter = getCoreStore((p)=>p.setCurrentPath);
-  const run_music = async ()=> {
-    await invoke("play_music");
-  }
+
   
 
   return (
@@ -45,10 +43,10 @@ export function Sidebar({currentPath} : SidebarProps) {
       {/* Brand Header */}
       <a className="grid grid-cols-[auto_1fr] items-center gap-x-[var(--space-2)] pt-[var(--space-1)] pb-[var(--space-8)] px-[var(--space-2)] rounded-[var(--radius-sm)]">
         <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
-        <span className="text-[var(--text-sm)] font-600 tracking-[0.3em] text-[var(--color-text-primary)]">
+        <span className="text-(length:--text-sm) font-semibold tracking-[0.3em] text-[var(--color-text-primary)]">
           SONORA
         </span>
-        <span className="col-start-2 mt-[var(--space-1)] font-[var(--font-mono)] text-[var(--text-2xs)] tracking-[var(--tracking-wide)] uppercase text-[var(--color-text-muted)]">
+        <span className="col-start-2 mt-[var(--space-1)] font-(family-name:--font-mono) text-(length:--text-2xs) tracking-[var(--tracking-wide)] uppercase text-[var(--color-text-muted)]">
           Local listening
         </span>
       </a>

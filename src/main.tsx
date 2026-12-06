@@ -1,5 +1,6 @@
 import ReactDOM from "react-dom/client";
 import "./styles/global.css";
+import "./styles/theme.css";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { AppLayout } from "./Applayout";
 import { NavigationPath } from "./stores/core";
