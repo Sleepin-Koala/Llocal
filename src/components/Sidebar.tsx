@@ -1,9 +1,9 @@
 import {
-  ChartNoAxesColumn,
-  Home,
+  // ChartNoAxesColumn,
+  // Home,
   Library,
-  ListMusic,
-  Settings,
+  // ListMusic,
+  // Settings,
 } from "lucide-react";
 import { useNavigate } from "react-router";
 import { NavigationPath, getCoreStore } from "../stores/core";
@@ -25,11 +25,11 @@ export interface SidebarProps {
 
 export function Sidebar({currentPath} : SidebarProps) {
   const NAV_ITEMS = [
-  { section: NavigationPath.home, label: "Home", icon: Home },
+  // { section: NavigationPath.home, label: "Home", icon: Home },
   { section: NavigationPath.Library, label: "Library", icon: Library },
-  { section: NavigationPath.playsists, label: "Playlists", icon: ListMusic },
-  { section: NavigationPath.analytics, label: "Analytics", icon: ChartNoAxesColumn },
-  { section: NavigationPath.settings, label: "Settings", icon: Settings },
+  // { section: NavigationPath.playsists, label: "Playlists", icon: ListMusic },
+  // { section: NavigationPath.analytics, label: "Analytics", icon: ChartNoAxesColumn },
+  // { section: NavigationPath.settings, label: "Settings", icon: Settings },
 ];
 
 

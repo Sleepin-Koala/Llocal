@@ -1,9 +1,8 @@
 import ReactDOM from "react-dom/client";
 import "./styles/global.css";
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { AppLayout } from "./Applayout";
 import { NavigationPath } from "./stores/core";
-import { StartupView } from "./views/StartupView";
 import LibraryView from "./components/LibraryView";
 
 
@@ -15,7 +14,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        Component: StartupView,
+        element: <Navigate to={NavigationPath.Library} replace />,
       },
 
       {

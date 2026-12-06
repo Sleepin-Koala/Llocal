@@ -25,7 +25,7 @@ interface CoreStoreProps {
 
 export const getCoreStore = create<CoreStoreProps>((set)=>({
     first_launch: true,
-    current_path: NavigationPath.home,
+    current_path: NavigationPath.Library,
     setCurrentPath: (path)=>set({"current_path" : path}),
     current_track: null,
     set_current_track: (current_track)=>set({current_track})
