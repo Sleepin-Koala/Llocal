@@ -1,10 +1,13 @@
 import { Volume2 } from "lucide-react";
-import { ChangeEvent, CSSProperties, useState } from "react";
+import { ChangeEvent, CSSProperties, useEffect, useState } from "react";
 import { handleVolumeChange } from "../../../services/handlers";
+import { usePlayerStore } from "../../../stores/playerStore";
+
 
 export default function VolumeExtra() {
 
-    const [ramVolume , setRawVolume] = useState(10)
+
+    const [ramVolume , setRawVolume] = useState(usePlayerStore.getState().volume)
     const volumeStyle = {
     "--range-progress": `${Math.round(ramVolume * 100)}%`,
   } as CSSProperties;

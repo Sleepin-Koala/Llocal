@@ -4,7 +4,7 @@ import { handleNavigation } from "./utils/navigation";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/Topbar";
 import { PlayerBar } from "./components/Playerbar";
-import { HandleTogglePlay, handleVolumeChange } from "./services/handlers";
+import { HandleTogglePlay } from "./services/handlers";
 import { usePlayerStore } from "./stores/playerStore";
 import { useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";

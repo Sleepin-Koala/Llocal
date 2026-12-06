@@ -1,7 +1,7 @@
-import { ChangeEvent, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { usePlayerStore } from "../../stores/playerStore";
 import { convertFileSrc } from "@tauri-apps/api/core";
-import { Pause, Play, Volume2 } from "lucide-react";
+import { Music, Pause, Play, Repeat, Shuffle, SkipBack, SkipForward } from "lucide-react";
 import VolumeExtra from "./components/VolumeExtra";
 
 interface PlayerBarProps {
@@ -37,18 +37,25 @@ export function PlayerBar({
   function TrackInfo() {
 
     return (
-      <div className="flex gap-3 min-w-[var(--layout-sidebar-width)]">
-        <div className="p-3 flex w-full">
-          <div>
-            {current_track != null ? <img height={64} width={64} src={convertFileSrc(current_track.artwork_path)} /> :
-              <canvas height={64} width={64}></canvas>}
+      <div className="flex items-center gap-3 min-w-[var(--layout-sidebar-width)] max-w-[var(--layout-sidebar-width)]">
+        <div className="p-3 flex items-center gap-3 w-full min-w-0">
+          <div className="w-12 h-12 rounded-(--radius-artwork) overflow-hidden bg-(--color-surface-elevated) flex items-center justify-center flex-none">
+            {current_track?.artwork_path ? (
+              <img
+                className="w-full h-full object-cover"
+                src={convertFileSrc(current_track.artwork_path)}
+                alt={current_track.title}
+              />
+            ) : (
+              <Music size={18} strokeWidth={1.6} className="text-(--color-text-muted)" aria-hidden="true" />
+            )}
           </div>
-          <div className="p-3 gap-1.5 flex-col flex-1">
-            <div className="overflow-hidden text-ellipsis whitespace-nowrap text-lg text-[var(--color-text-secondary)]]">
+          <div className="gap-1 flex-col flex flex-1 min-w-0">
+            <div className="overflow-hidden text-ellipsis whitespace-nowrap text-(length:--text-md) font-medium text-(--color-text-primary)">
               {current_track?.title ?? "Nothing playing"}
 
             </div>
-            <div className="overflow-hidden text-ellipsis whitespace-nowrap text-[15px] font-medium  text-[var(--color-text-muted)]">
+            <div className="overflow-hidden text-ellipsis whitespace-nowrap text-(length:--text-sm) text-(--color-text-muted)">
               {current_track?.artist ?? "Choose a track to begin listening"}
 
             </div>
@@ -82,39 +89,85 @@ export function PlayerBar({
     )
   }
 
-  function Controls() {
+function Controls({
+}) {
+  const iconButtonClass =
+    "inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#a1a1aa] hover:text-[#f4f4f5] hover:bg-white/5 transition-colors duration-200 disabled:opacity-40 disabled:pointer-events-none cursor-pointer";
 
+  return (
+    <div className="flex items-center justify-center gap-4">
+      {/* Shuffle */}
+      <button
+        type="button"
+        onClick={()=>null}
+        disabled={!current_track}
+        aria-label="Toggle shuffle"
+        className={`${iconButtonClass} ${false ? "text-[#d9a66c]" : ""}`}
+      >
+        <Shuffle size={16} strokeWidth={1.75} aria-hidden="true" />
+      </button>
 
+      {/* Previous Track */}
+      <button
+        type="button"
+        onClick={()=>null}
+        disabled={!current_track}
+        aria-label="Previous track"
+        className={iconButtonClass}
+      >
+        <SkipBack size={17} strokeWidth={1.75} aria-hidden="true" />
+      </button>
 
-    return (
-      <div className="flex justify-center gap-2">
-        <button
-          type="button"
-          className="inline-flex items-center justify-center w-8.5 h-8.5 mx-1 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-contrast)] transition-[background-color,opacity] duration-200 ease-in-out hover:not-disabled:bg-[#e0b47c] disabled:opacity-40 disabled:cursor-default"
-          aria-label={"calmos"}
-          disabled={!current_track}
-          onClick={onTogglePlay}
-        >
-          {isPlaying ? (
-            <Pause size={11} strokeWidth={1.6} aria-hidden="true" />
-          ) : (
-            <Play
-              size={16}
-              strokeWidth={1.6}
-              aria-hidden="true"
-              className="translate-x-px"
-            />
-          )}
-        </button>
-      </div>
-    )
-  }
+      {/* Play / Pause (Squircle Accent Button) */}
+      <button
+        type="button"
+        onClick={onTogglePlay}
+        disabled={!current_track}
+        aria-label={isPlaying ? "Pause" : "Play"}
+        className="inline-flex items-center justify-center w-10 h-11 mx-1 rounded-[14px] bg-[#d9a66c] text-[#18181b] shadow-sm transition-all duration-200 ease-in-out hover:not-disabled:bg-[#e3b57e] hover:not-disabled:scale-105 active:not-disabled:scale-95 disabled:opacity-40 disabled:cursor-default cursor-pointer"
+      >
+        {isPlaying ? (
+          <Pause size={17} strokeWidth={2} aria-hidden="true" />
+        ) : (
+          <Play
+            size={17}
+            strokeWidth={2}
+            aria-hidden="true"
+            className="translate-x-[1px]"
+          />
+        )}
+      </button>
+
+      {/* Next Track */}
+      <button
+        type="button"
+        onClick={()=>null}
+        disabled={!current_track}
+        aria-label="Next track"
+        className={iconButtonClass}
+      >
+        <SkipForward size={17} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+
+      {/* Repeat */}
+      <button
+        type="button"
+        onClick={()=>null}
+        disabled={!current_track}
+        aria-label="Toggle repeat"
+        className={`${iconButtonClass} ${"rdd" !== "off" ? "text-[#d9a66c]" : ""}`}
+      >
+        <Repeat size={16} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
 
   
 
   return (
     <footer
-      className="flex w-screen gap-3 px-3 "
+      className="col-span-2 flex items-center w-full gap-3 px-4 bg-(--color-bg) border-t border-(--color-border-subtle)"
       aria-label="Player"
     >
       <TrackInfo />
