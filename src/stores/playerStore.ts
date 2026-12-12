@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { TrackItem } from "../types/Track";
+import { VOLUME_KEY } from "./const";
 
 interface PlayerStoreProps {
   current_track: TrackItem | null;
@@ -7,12 +8,17 @@ interface PlayerStoreProps {
   current_time: number;
   duration: number;
   volume: number;
+  queue : TrackItem[];
+  current_index : Number
 
   set_current_track: (track: TrackItem) => void;
   toggle_is_playing: () => void;
   set_current_time: (value: number) => void;
   set_duration: (value: number) => void;
   set_volume: (value: number) => void;
+
+  //queue
+  set_queue: (musics : TrackItem[]) => void
 }
 
 export const usePlayerStore = create<PlayerStoreProps>((set) => ({
@@ -20,7 +26,10 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
   is_playing: false,
   current_time: 0,
   duration: 0,
-  volume: 1,
+  volume: Number(localStorage.getItem(VOLUME_KEY)),
+  queue : [],
+  current_index : -1,
+
   
   set_current_track: (track) =>
     set({
@@ -41,4 +50,8 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
 
   set_volume: (value) =>
     set({ volume: value }),
+
+
+  set_queue: (musics : TrackItem[]) => set({queue : musics})
+
 }));

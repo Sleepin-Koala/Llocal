@@ -29,11 +29,6 @@ export function PlayerBar({
   } as CSSProperties;
 
   
-
-
-
-
-
   function TrackInfo() {
 
     return (

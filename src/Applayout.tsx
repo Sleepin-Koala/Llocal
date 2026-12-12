@@ -8,6 +8,8 @@ import { HandleTogglePlay } from "./services/handlers";
 import { usePlayerStore } from "./stores/playerStore";
 import { useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { VOLUME_KEY } from "./stores/const";
+import { Volume } from "lucide-react";
 
 export function AppLayout() {
   console.log("App layout a change")
@@ -21,12 +23,17 @@ export function AppLayout() {
     AudioStore.set_current_time(p);
   }
 
+
   useEffect(()=> {
     console.log(AudioStore.current_time)
     if (!AudioStore.is_playing) return;
     let id = setInterval(getPostion, 500);
     return ()=>clearInterval(id)
   } , [AudioStore.is_playing])
+
+  useEffect(()=>{
+    AudioStore.set_volume(Number(localStorage.getItem(VOLUME_KEY)))
+  } , [])
 
 
 

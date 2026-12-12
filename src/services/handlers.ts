@@ -2,6 +2,8 @@ import { ChangeEvent } from "react";
 import { usePlayerStore } from "../stores/playerStore";
 import { TrackItem } from "../types/Track";
 import { audioPlayer } from "./AudioPlayer";
+import { VOLUME_KEY } from "../stores/const";
+import { ajustSound } from "../utils/ajustSound";
 
 
 /**
@@ -35,9 +37,10 @@ export async function HandleTogglePlay() {
 
 export async function handleVolumeChange(e: ChangeEvent<HTMLInputElement>): Promise<void> {
   const nextVolume = Number(e.target.value);
+  localStorage.setItem(VOLUME_KEY , String(nextVolume));
   try {
     const playerStore = usePlayerStore.getState()
-    await audioPlayer.setVolume(nextVolume);
+    await audioPlayer.setVolume(ajustSound(nextVolume, "squared"));
     playerStore.set_volume(nextVolume)
   } catch (err) {
     console.error("Failed to set volume:", err);

@@ -12,7 +12,7 @@ pub fn play_music(state: State<'_, Mutex<AudioState>>, path: String) -> Result<(
 
     let file = File::open(&path).map_err(|e| format!("Erreur fichier : {}", e))?;
     let source = rodio::Decoder::new(BufReader::new(file))
-        .map_err(|e| format!("Erreur décodeur : {}", e))?;
+        .map_err(|e: rodio::decoder::DecoderError| format!("Erreur décodeur : {}", e))?;
 
     audio.player.append(source);
     audio.player.play();

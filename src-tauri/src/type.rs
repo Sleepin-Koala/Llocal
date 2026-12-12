@@ -26,5 +26,5 @@ pub struct TrackItem {
 
 pub struct AudioState {
     pub sink : MixerDeviceSink,
-   pub(crate) player : Player,
+    pub player : Player,
 }
