@@ -5,6 +5,7 @@ import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { AppLayout } from "./Applayout";
 import { NavigationPath } from "./stores/core";
 import LibraryView from "./components/LibraryView";
+import AlbumsView from "./components/AlbumsView";
 
 
 
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
       {
         path: NavigationPath.Library,
         Component: LibraryView 
+      },
+      {
+        path: NavigationPath.Albums,
+        Component: AlbumsView
       }
     ]
   }

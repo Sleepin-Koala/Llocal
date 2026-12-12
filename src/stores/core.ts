@@ -5,6 +5,7 @@ import { TrackItem } from '../types/Track'
 export enum NavigationPath {
   home = "/home",
   Library = "/library",
+  Albums = "/albums",
   playsists = "/playlists",
   analytics = "/analytics",
   settings = "/settings"

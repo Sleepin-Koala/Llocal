@@ -1,5 +1,6 @@
 import {
   // ChartNoAxesColumn,
+  Disc3,
   // Home,
   Library,
   // ListMusic,
@@ -27,6 +28,7 @@ export function Sidebar({currentPath} : SidebarProps) {
   const NAV_ITEMS = [
   // { section: NavigationPath.home, label: "Home", icon: Home },
   { section: NavigationPath.Library, label: "Library", icon: Library },
+  { section: NavigationPath.Albums, label: "Albums", icon: Disc3 },
   // { section: NavigationPath.playsists, label: "Playlists", icon: ListMusic },
   // { section: NavigationPath.analytics, label: "Analytics", icon: ChartNoAxesColumn },
   // { section: NavigationPath.settings, label: "Settings", icon: Settings },
