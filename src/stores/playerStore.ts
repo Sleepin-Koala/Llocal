@@ -9,7 +9,7 @@ interface PlayerStoreProps {
   duration: number;
   volume: number;
   queue : TrackItem[];
-  current_index : Number
+  current_index : number;
 
   set_current_track: (track: TrackItem) => void;
   toggle_is_playing: () => void;
@@ -19,6 +19,9 @@ interface PlayerStoreProps {
 
   //queue
   set_queue: (musics : TrackItem[]) => void
+
+  add_index: () =>void
+  back_index: () =>void
 }
 
 export const usePlayerStore = create<PlayerStoreProps>((set) => ({
@@ -28,7 +31,7 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
   duration: 0,
   volume: Number(localStorage.getItem(VOLUME_KEY)),
   queue : [],
-  current_index : -1,
+  current_index : 0,
 
   
   set_current_track: (track) =>
@@ -52,6 +55,10 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
     set({ volume: value }),
 
 
-  set_queue: (musics : TrackItem[]) => set({queue : musics})
+  set_queue: (musics : TrackItem[]) => set({queue : musics , current_index : 0}),
+
+
+  add_index: () => set((v)=>({current_index : v.current_index+1})),
+  back_index: () => set((v)=>({current_index : v.current_index-1})) 
 
 }));

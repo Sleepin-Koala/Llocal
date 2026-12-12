@@ -6,15 +6,19 @@ import { TrackItem } from "../../types/Track";
 import { HandlePlay } from "../../services/handlers";
 import {  loadAlbums } from "../../utils/loadAlbum";
 import { AlbumSummary } from "../LibraryView/types/album";
-
-
-
+import { usePlayerStore } from "../../stores/playerStore";
 
 
 export default function AlbumsView() {
+
   const tracks = TracksStore((p) => p.musics);
+  const updateQueue = usePlayerStore((p) => p.set_queue);
+  const queue = usePlayerStore((p) => p.queue);
+  const current_index = usePlayerStore((p) => p.current_index);
+  const add_index = usePlayerStore((p) => p.add_index);
 
   const albums = useMemo<AlbumSummary[]>(() => {  return loadAlbums(tracks);}, [tracks]);
+
 
   if (albums.length === 0) {
     return (
@@ -30,6 +34,12 @@ export default function AlbumsView() {
     );
   }
 
+
+  function onAlbumClick(tracks : TrackItem[]){
+    updateQueue(tracks)
+    HandlePlay(tracks[0])
+  }
+
   return (
     <div className="py-(--space-6)">
       <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-(--space-4)">
@@ -37,7 +47,7 @@ export default function AlbumsView() {
           <button
             key={album.key}
             type="button"
-            onClick={() => HandlePlay(album.tracks[0])}
+            onClick={()=>onAlbumClick(album.tracks)}
             className="group flex flex-col text-left p-(--space-3) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle) transition-colors duration-200 hover:bg-(--color-surface-hover) hover:border-(--color-border)"
           >
             <div className="w-full aspect-square rounded-(--radius-artwork) overflow-hidden bg-(--color-surface-elevated) mb-(--space-3) flex items-center justify-center">

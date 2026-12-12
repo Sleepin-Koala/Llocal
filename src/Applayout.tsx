@@ -4,15 +4,13 @@ import { handleNavigation } from "./utils/navigation";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/Topbar";
 import { PlayerBar } from "./components/Playerbar";
-import { HandleTogglePlay } from "./services/handlers";
+import { HandleNext, HandlePrevious, HandleTogglePlay } from "./services/handlers";
 import { usePlayerStore } from "./stores/playerStore";
 import { useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { VOLUME_KEY } from "./stores/const";
-import { Volume } from "lucide-react";
 
 export function AppLayout() {
-  console.log("App layout a change")
   const { current_path, setCurrentPath } = getCoreStore();
   const AudioStore = usePlayerStore();
   const navigate = useNavigate();
@@ -25,7 +23,6 @@ export function AppLayout() {
 
 
   useEffect(()=> {
-    console.log(AudioStore.current_time)
     if (!AudioStore.is_playing) return;
     let id = setInterval(getPostion, 500);
     return ()=>clearInterval(id)
@@ -42,7 +39,7 @@ export function AppLayout() {
     <div className="grid 
     grid-cols-[var(--layout-sidebar-width)_minmax(0,1fr)] 
     grid-rows-[minmax(0,1fr)_var(--layout-player-height)] 
-    h-screen bg-(--color-bg)">
+    h-screen bg-bg">
 
       <div className="col-start-1 row-start-1">
         <Sidebar currentPath={current_path} navigation={() => handleNavigation(current_path, navigate, setCurrentPath)} />
@@ -59,11 +56,7 @@ export function AppLayout() {
 
       {/* player bar */}
       <PlayerBar onTogglePlay={HandleTogglePlay} isPlaying={AudioStore.is_playing} duration={AudioStore.duration} 
-      current_time={AudioStore.current_time}/>
-
-
-
-
+      current_time={AudioStore.current_time} onNext={HandleNext} onPrevious={HandlePrevious}/>
     </div>
   );
 }

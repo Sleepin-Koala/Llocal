@@ -46,3 +46,35 @@ export async function handleVolumeChange(e: ChangeEvent<HTMLInputElement>): Prom
     console.error("Failed to set volume:", err);
   }
 }
+
+export async function HandleNext() {
+  try {
+    const playerStore = usePlayerStore.getState()
+    if (playerStore.queue.length == 0) return;
+    // const taille = playerStore.queue.length
+    console.log(usePlayerStore.getState().current_index)
+    playerStore.add_index()
+    console.log(usePlayerStore.getState().current_index)
+    await HandlePlay(playerStore.queue[usePlayerStore.getState().current_index])
+
+
+  }
+  catch {
+    console.log("erreur")
+  }
+}
+
+export async function HandlePrevious() {
+  try {
+    const playerStore = usePlayerStore.getState()
+    if (playerStore.queue.length == 0) return;
+    // const taille = playerStore.queue.length
+    playerStore.back_index()
+    await HandlePlay(playerStore.queue[usePlayerStore.getState().current_index])
+
+
+  }
+  catch {
+    console.log("erreur")
+  }
+}
