@@ -7,6 +7,8 @@ pub struct TrackMetadata {
     pub title: String,
     pub artist: String,
     pub album: String,
+    pub album_artist : String,
+
     pub duration_secs: u64,
     pub file_path: String,
     pub artwork_path : Option<String>
@@ -15,13 +17,16 @@ pub struct TrackMetadata {
 #[derive(serde::Serialize)]
 pub struct TrackItem {
     pub id: String,
+    pub album_id: Option<String>,
+
     pub title: String,
     pub artist: String,
     pub album: String,
-    pub album_id: Option<String>,
+    pub album_artist : String,
+
     pub duration_secs: i64,
     pub file_path: String,
-    pub artwork_path: Option<String>, // Vient de la table `albums`
+    pub artwork_path: Option<String>
 }
 
 pub struct AudioState {
