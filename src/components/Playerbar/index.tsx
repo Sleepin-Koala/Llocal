@@ -25,11 +25,12 @@ export function PlayerBar({
 
   return (
     <footer
-      className="col-span-2 flex items-center w-full gap-3 px-4 bg-(--color-bg) border-t border-(--color-border-subtle)"
+      className="col-span-2 grid grid-cols-[minmax(180px,1fr)_minmax(0,520px)_minmax(180px,1fr)] items-center gap-(--space-4) h-(--layout-player-height) w-full px-(--space-6) bg-(--color-surface)/90 backdrop-blur-md border-t border-(--color-border-subtle)"
       aria-label="Player"
     >
       <TrackInfo currentTrack={currentTrack} />
-      <div className="flex flex-col items-center flex-1 w-full justify-center">
+
+      <div className="flex flex-col items-center justify-center gap-1 w-full min-w-0">
         <Controls
           hasTrack={currentTrack !== null}
           isPlaying={isPlaying}
@@ -44,7 +45,9 @@ export function PlayerBar({
         />
       </div>
 
-      <VolumeExtra />
+      <div className="flex items-center justify-end">
+        <VolumeExtra />
+      </div>
     </footer>
   );
 }

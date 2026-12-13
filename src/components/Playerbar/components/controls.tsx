@@ -26,9 +26,9 @@ export function Controls({
   onPrevious = () => {},
 }: ControlsProps) {
   const iconButtonClass =
-    "inline-flex items-center justify-center w-8 h-8 rounded-lg text-(--color-text-secondary) hover:text-(--color-text-primary) hover:bg-white/5 transition-colors duration-200 disabled:opacity-40 disabled:pointer-events-none cursor-pointer";
+    "inline-flex items-center justify-center w-8 h-8 rounded-full text-(--color-text-secondary) hover:text-(--color-text-primary) hover:bg-(--color-surface-hover) transition-colors duration-150 disabled:opacity-35 disabled:pointer-events-none cursor-pointer";
   const primaryButtonClass =
-    "inline-flex items-center justify-center w-10 h-11 mx-1 rounded-[14px] bg-(--color-accent) text-(--color-accent-contrast) shadow-sm transition-all duration-200 ease-in-out hover:not-disabled:bg-[#e3b57e] hover:not-disabled:scale-105 active:not-disabled:scale-95 disabled:opacity-40 disabled:cursor-default cursor-pointer";
+    "inline-flex items-center justify-center w-9 h-9 mx-1 rounded-full bg-(--color-accent) text-(--color-accent-contrast) shadow-sm transition-all duration-150 ease-out hover:not-disabled:bg-[#e3b57e] hover:not-disabled:scale-105 active:not-disabled:scale-95 disabled:opacity-35 disabled:cursor-default cursor-pointer";
 
   const controlButtons: ControlButtonItem[] = [
     {
@@ -71,7 +71,7 @@ export function Controls({
   ];
 
   return (
-    <div className="flex items-center justify-center gap-4">
+    <div className="flex items-center justify-center gap-3">
       {controlButtons.map((btn) => (
         <button
           key={btn.id}
