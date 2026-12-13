@@ -78,3 +78,10 @@ export async function HandlePrevious() {
     console.log("erreur")
   }
 }
+
+
+export function handleGroupTrack(tracks : TrackItem[]){
+    const updateQueue = usePlayerStore.getState().set_queue;
+    updateQueue(tracks)
+    HandlePlay(tracks[0])
+}

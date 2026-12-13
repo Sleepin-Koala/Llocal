@@ -3,7 +3,7 @@ import { Mic2 } from "lucide-react";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { TracksStore } from "../../stores/music";
 import { TrackItem } from "../../types/Track";
-import { HandlePlay } from "../../services/handlers";
+import { handleGroupTrack, HandlePlay } from "../../services/handlers";
 
 interface ArtistSummary {
   name: string;
@@ -15,6 +15,8 @@ interface ArtistSummary {
 export default function ArtistsView() {
   const tracks = TracksStore((p) => p.musics);
 
+
+  
   const artists = useMemo<ArtistSummary[]>(() => {
     const map = new Map<
       string,
@@ -71,7 +73,7 @@ export default function ArtistsView() {
           <button
             key={artist.name}
             type="button"
-            onClick={() => HandlePlay(artist.tracks[0])}
+            onClick={() => handleGroupTrack(artist.tracks)}
             className="group flex flex-col items-center text-center p-(--space-3) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle) transition-colors duration-200 hover:bg-(--color-surface-hover) hover:border-(--color-border)"
           >
             <div className="w-28 h-28 rounded-full overflow-hidden bg-(--color-surface-elevated) mb-(--space-3) flex items-center justify-center">
