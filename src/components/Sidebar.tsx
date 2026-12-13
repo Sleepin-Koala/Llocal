@@ -4,6 +4,7 @@ import {
   // Home,
   Library,
   // ListMusic,
+  Mic2,
   // Settings,
 } from "lucide-react";
 import { useNavigate } from "react-router";
@@ -29,6 +30,7 @@ export function Sidebar({currentPath} : SidebarProps) {
   // { section: NavigationPath.home, label: "Home", icon: Home },
   { section: NavigationPath.Library, label: "Library", icon: Library },
   { section: NavigationPath.Albums, label: "Albums", icon: Disc3 },
+  { section: NavigationPath.Artists, label: "Artists", icon: Mic2 },
   // { section: NavigationPath.playsists, label: "Playlists", icon: ListMusic },
   // { section: NavigationPath.analytics, label: "Analytics", icon: ChartNoAxesColumn },
   // { section: NavigationPath.settings, label: "Settings", icon: Settings },
