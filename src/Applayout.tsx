@@ -4,16 +4,20 @@ import { handleNavigation } from "./utils/navigation";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/Topbar";
 import { PlayerBar } from "./components/Playerbar";
-import { HandleNext, HandlePrevious, HandleTogglePlay } from "./services/handlers";
+import { changeVolumeTo, HandleNext, HandlePrevious, HandleTogglePlay } from "./services/handlers";
 import { usePlayerStore } from "./stores/playerStore";
 import { useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { VOLUME_KEY } from "./stores/const";
 
 export function AppLayout() {
-  const { current_path, setCurrentPath } = getCoreStore();
+  const { current_path, setCurrentPath, theme } = getCoreStore();
   const AudioStore = usePlayerStore();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
 
   async function getPostion(){
@@ -29,7 +33,7 @@ export function AppLayout() {
   } , [AudioStore.is_playing])
 
   useEffect(()=>{
-    AudioStore.set_volume(Number(localStorage.getItem(VOLUME_KEY)))
+    changeVolumeTo(Number(localStorage.getItem(VOLUME_KEY)))
   } , [])
 
 
