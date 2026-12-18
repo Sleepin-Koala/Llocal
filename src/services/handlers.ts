@@ -47,14 +47,23 @@ export async function handleVolumeChange(e: ChangeEvent<HTMLInputElement>): Prom
   }
 }
 
+export async function changeVolumeTo(volume : number){
+  try {
+     await audioPlayer.setVolume(ajustSound(volume, "squared"));
+  } catch (err){
+    console.error("Somehting get wrong")
+  }
+}
+
+
 export async function HandleNext() {
   try {
     const playerStore = usePlayerStore.getState()
     if (playerStore.queue.length == 0) return;
-    // const taille = playerStore.queue.length
-    console.log(usePlayerStore.getState().current_index)
+    const taille = playerStore.queue.length
+
+    if (playerStore.current_index + 1 >= taille) return
     playerStore.add_index()
-    console.log(usePlayerStore.getState().current_index)
     await HandlePlay(playerStore.queue[usePlayerStore.getState().current_index])
 
 
@@ -68,7 +77,7 @@ export async function HandlePrevious() {
   try {
     const playerStore = usePlayerStore.getState()
     if (playerStore.queue.length == 0) return;
-    // const taille = playerStore.queue.length
+    if (playerStore.current_index - 1 < 0) return
     playerStore.back_index()
     await HandlePlay(playerStore.queue[usePlayerStore.getState().current_index])
 
