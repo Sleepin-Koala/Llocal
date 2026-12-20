@@ -22,7 +22,7 @@ body,
 body {
   margin: 0;
   background-color: var(--color-bg);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: var(--leading-snug);
@@ -89,7 +89,7 @@ svg {
 
 ::selection {
   background-color: var(--color-accent-soft);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 ::-webkit-scrollbar {

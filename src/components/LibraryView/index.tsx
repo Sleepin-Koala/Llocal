@@ -132,7 +132,7 @@ export default function LibraryView() {
             Cliquez sur l'icône pour ouvrir le sélecteur de dossier
           </p>
           {error && (
-            <p className="text-xs text-(--color-error,#e07070)">{error}</p>
+            <p className="text-xs text-(--color-danger)">{error}</p>
           )}
         </div>
       </div>

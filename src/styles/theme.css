@@ -14,6 +14,9 @@
     --color-primary: #eae8e1;
     --color-secondary: #a19f97;
     --color-muted: #74726c;
+    --color-text-primary: #eae8e1;
+    --color-text-secondary: #a19f97;
+    --color-text-muted: #74726c;
 
     /* Accent */
     --color-accent: #d5a66b;
@@ -77,4 +80,22 @@
     --text-xl: 24px;
     --text-2xl: 32px;
     --text-3xl: 40px;
+
+    --tracking-tight: -0.02em;
+    --tracking-wide: 0.08em;
+    --tracking-wider: 0.14em;
 }
+
+/* Default / Midnight theme */
+:root,
+[data-theme="midnight"] {
+    color-scheme: dark;
+}
+
+/* Add future themes below, e.g.:
+[data-theme="paper"] {
+    color-scheme: light;
+    --color-bg: #f3efe6;
+    ...
+}
+*/
