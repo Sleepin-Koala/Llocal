@@ -7,6 +7,8 @@ import { NavigationPath } from "./stores/core";
 import LibraryView from "./components/LibraryView";
 import AlbumsView from "./components/AlbumsView";
 import ArtistsView from "./components/ArtistsView";
+import SettingsView from "./components/SettingsView";
+import SearchView from "./components/SearchView";
 
 
 
@@ -31,6 +33,14 @@ const router = createBrowserRouter([
       {
         path: NavigationPath.Artists,
         Component: ArtistsView
+      },
+      {
+        path: NavigationPath.settings,
+        Component: SettingsView
+      },
+      {
+        path: NavigationPath.Search,
+        Component: SearchView
       }
     ]
   }
