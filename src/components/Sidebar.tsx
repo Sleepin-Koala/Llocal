@@ -8,7 +8,7 @@ import {
   Search,
   Settings,
 } from "lucide-react";
-import { useLocation, useNavigate } from "react-router";
+import { NavLink, useLocation } from "react-router";
 import { NavigationPath } from "../stores/core";
 
 
@@ -33,7 +33,6 @@ export function Sidebar() {
 ];
 
   const currentPath = useLocation();
-  const navigate = useNavigate();
 
   
   return (
@@ -52,7 +51,8 @@ export function Sidebar() {
           {NAV_ITEMS.map((item) => {
             const isActive = item.section === currentPath.pathname;
             return (
-              <li key={item.section} onClick={()=>navigate(item.section)}>
+
+              <NavLink key={item.section} to={item.section}>
                 <a
                   className="relative flex items-center gap-(--space-3) min-h-8.5 px-(--space-3) cursor-pointer rounded-sm text-(--color-text-secondary) transition-[color,background-color] duration-200 ease-in-out 
                              hover:text-(--color-text-primary) hover:bg-(--color-surface) 
@@ -67,7 +67,7 @@ export function Sidebar() {
                   />
                   <span>{item.label}</span>
                 </a>
-              </li>
+              </NavLink>
             );
           })}
         </ul>
