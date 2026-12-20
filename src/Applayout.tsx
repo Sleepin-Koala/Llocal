@@ -1,6 +1,5 @@
 import { Outlet, useNavigate } from "react-router";
 import { getCoreStore } from "./stores/core";
-import { handleNavigation } from "./utils/navigation";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/Topbar";
 import { PlayerBar } from "./components/Playerbar";
@@ -11,7 +10,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { VOLUME_KEY } from "./stores/const";
 
 export function AppLayout() {
-  const { current_path, setCurrentPath, theme } = getCoreStore();
+  const theme = getCoreStore(p => p.theme);
   const AudioStore = usePlayerStore();
   const navigate = useNavigate();
 
@@ -46,7 +45,7 @@ export function AppLayout() {
     h-screen bg-bg">
 
       <div className="col-start-1 row-start-1">
-        <Sidebar currentPath={current_path} navigation={() => handleNavigation(current_path, navigate, setCurrentPath)} />
+        <Sidebar />
       </div>
 
       {/* Main Container */}

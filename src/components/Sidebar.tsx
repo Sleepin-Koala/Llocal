@@ -8,10 +8,8 @@ import {
   Search,
   Settings,
 } from "lucide-react";
-import { useNavigate } from "react-router";
-import { NavigationPath, getCoreStore } from "../stores/core";
-import { handleNavigation } from "../utils/navigation";
-import { invoke } from '@tauri-apps/api/core';
+import { useLocation, useNavigate } from "react-router";
+import { NavigationPath } from "../stores/core";
 
 
 
@@ -20,13 +18,10 @@ const ICON_SIZE = 18;
 const ICON_STROKE = 1.6;
 
 
-export interface SidebarProps {
-  currentPath : NavigationPath
-  navigation : (targetPath: NavigationPath)=> void;
-}
+// export interface SidebarProps {}
 
 
-export function Sidebar({currentPath} : SidebarProps) {
+export function Sidebar() {
   const NAV_ITEMS = [
   { section: NavigationPath.Search, label: "Search", icon: Search },
   { section: NavigationPath.Library, label: "Library", icon: Library },
@@ -37,12 +32,10 @@ export function Sidebar({currentPath} : SidebarProps) {
   { section: NavigationPath.settings, label: "Settings", icon: Settings },
 ];
 
-
+  const currentPath = useLocation();
   const navigate = useNavigate();
-  const pathsetter = getCoreStore((p)=>p.setCurrentPath);
 
   
-
   return (
     <aside className="flex flex-col min-h-0 pt-(--space-6) pb-(--space-6) pr-(--space-4) pl-[var(--space-6)] bg-[var(--color-bg)] border-r border-solid border-r-[var(--color-border-subtle)]">
       {/* Brand Header */}
@@ -57,9 +50,9 @@ export function Sidebar({currentPath} : SidebarProps) {
       <nav className="flex-1 min-h-0" aria-label="Main">
         <ul className="flex flex-col gap-[2px]">
           {NAV_ITEMS.map((item) => {
-            const isActive = item.section === currentPath;
+            const isActive = item.section === currentPath.pathname;
             return (
-              <li key={item.section} onClick={()=>handleNavigation(item.section , navigate , pathsetter)}>
+              <li key={item.section} onClick={()=>navigate(item.section)}>
                 <a
                   className="relative flex items-center gap-(--space-3) min-h-8.5 px-(--space-3) cursor-pointer rounded-sm text-(--color-text-secondary) transition-[color,background-color] duration-200 ease-in-out 
                              hover:text-(--color-text-primary) hover:bg-(--color-surface) 
