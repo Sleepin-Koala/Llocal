@@ -94,3 +94,9 @@ export function handleGroupTrack(tracks : TrackItem[]){
     updateQueue(tracks)
     HandlePlay(tracks[0])
 }
+
+
+export async function handlePostion(){
+  const  p = await audioPlayer.getPosition()
+  usePlayerStore.getState().set_current_time(p);
+}

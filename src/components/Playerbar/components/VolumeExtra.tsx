@@ -4,7 +4,7 @@ import { handleVolumeChange } from "../../../services/handlers";
 import { usePlayerStore } from "../../../stores/playerStore";
 
 
-export default function VolumeExtra() {
+export function VolumeExtra() {
 
 
     const [ramVolume , setRawVolume] = useState(usePlayerStore.getState().volume)

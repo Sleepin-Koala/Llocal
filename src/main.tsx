@@ -9,6 +9,7 @@ import AlbumsView from "./components/AlbumsView";
 import ArtistsView from "./components/ArtistsView";
 import SettingsView from "./components/SettingsView";
 import SearchView from "./components/SearchView";
+import LyricsView from "./components/LyricsView";
 
 
 
@@ -41,6 +42,10 @@ const router = createBrowserRouter([
       {
         path: NavigationPath.Search,
         Component: SearchView
+      },
+      {
+        path: NavigationPath.Lyrics,
+        Component: LyricsView
       }
     ]
   }

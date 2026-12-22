@@ -1,8 +1,8 @@
 import { usePlayerStore } from "../../stores/playerStore";
-import { Controls } from "./components/controls";
+import LeftControls from "./components/leftControls";
+import { Controls } from "./components/mainControls";
 import { ProgressBar } from "./components/progressBar";
 import { TrackInfo } from "./components/trackInfo";
-import VolumeExtra from "./components/VolumeExtra";
 
 export interface PlayerBarProps {
   onTogglePlay: () => void;
@@ -46,7 +46,7 @@ export function PlayerBar({
       </div>
 
       <div className="flex items-center justify-end">
-        <VolumeExtra />
+        <LeftControls />
       </div>
     </footer>
   );

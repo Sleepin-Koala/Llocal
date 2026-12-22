@@ -63,4 +63,12 @@ export const audioPlayer = {
   async getStatus(): Promise<PlayerStatus> {
     return await invoke<PlayerStatus>('get_player_status');
   },
+
+
+  /**
+   * return the current position of the song (in seconds).
+   */
+  async getPosition(): Promise<number> {
+    return await invoke<number>("get_position");
+  },
 };
