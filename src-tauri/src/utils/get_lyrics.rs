@@ -1,15 +1,10 @@
 use std::fs::File;
-
 use lofty::config::ParseOptions;
-use lofty::file::FileType::Mpeg;
 use lofty::file::{AudioFile, TaggedFileExt};
 use lofty::mpeg::MpegFile;
 use lofty::probe::Probe;
-use lofty::tag::ItemKey;
 use lofty::id3::v2::{Frame , SynchronizedTextFrame};
-use lofty::tag::TagType::Id3v2;
 use serde::{Serialize,Deserialize};
-use serde_json::Error;
 
 
 #[derive(PartialEq , Serialize, Deserialize)]
@@ -59,7 +54,7 @@ pub async fn get_lyrics(music_path: String , lyrics_type: LyricsType) -> Result<
     if let Some(prop) = tagged_file.read().ok() {
         let pro = prop.tags();
         println!("{}",pro.len());
-        if ( lyrics_type == LyricsType::SYNCED){
+        if  lyrics_type == LyricsType::SYNCED {
             return  Ok(get_sylt(&music_path));
         }
     }

@@ -21,9 +21,11 @@ pub fn run() {
     tauri::Builder::default()
         .manage(Mutex::new(engine))
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             utils::scan_folder,
+            utils::get_lyrics,
             engine::play_music,
             engine::pause_music,
             engine::resume_music,
