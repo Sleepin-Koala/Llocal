@@ -3,7 +3,7 @@ import { Mic2 } from "lucide-react";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { TracksStore } from "../../stores/music";
 import { TrackItem } from "../../types/Track";
-import { handleGroupTrack, HandlePlay } from "../../services/handlers";
+import { handleGroupTrack } from "../../services/handlers";
 
 interface ArtistSummary {
   name: string;

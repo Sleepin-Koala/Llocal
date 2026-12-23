@@ -13,9 +13,6 @@ export default function AlbumsView() {
 
   const tracks = TracksStore((p) => p.musics);
   const updateQueue = usePlayerStore((p) => p.set_queue);
-  const queue = usePlayerStore((p) => p.queue);
-  const current_index = usePlayerStore((p) => p.current_index);
-  const add_index = usePlayerStore((p) => p.add_index);
 
   const albums = useMemo<AlbumSummary[]>(() => {  return loadAlbums(tracks);}, [tracks]);
 

@@ -1,37 +1,37 @@
-
-import { create } from 'zustand'
-import { TrackItem } from '../types/Track'
+import { create } from "zustand";
+import { TrackItem } from "../types/Track";
+import { THEME_KEY } from "./const";
 
 export enum NavigationPath {
-  home = "/home",
+  Search = "/search",
   Library = "/library",
   Albums = "/albums",
+  Artists = "/artists",
   playsists = "/playlists",
-  analytics = "/analytics",
-  settings = "/settings"
+  Lyrics = "/lyrics",
+  settings = "/settings",
 }
 
+// Add new theme IDs to this union as you create them (e.g. "midnight" | "paper" | "terminal")
+export type ThemeId = "midnight";
 
-
+const savedTheme = (localStorage.getItem(THEME_KEY) as ThemeId | null) ?? "midnight";
 
 interface CoreStoreProps {
-    first_launch : boolean
-    current_path : NavigationPath,
-    setCurrentPath : (path : NavigationPath)=>void,
-    current_track : TrackItem | null
-    set_current_track : (track : TrackItem) => void
+  first_launch: boolean;
+  current_track: TrackItem | null;
+  set_current_track: (track: TrackItem) => void;
+  theme: ThemeId;
+  setTheme: (theme: ThemeId) => void;
 }
 
-
-
-export const getCoreStore = create<CoreStoreProps>((set)=>({
-    first_launch: true,
-    current_path: NavigationPath.Library,
-    setCurrentPath: (path)=>set({"current_path" : path}),
-    current_track: null,
-    set_current_track: (current_track)=>set({current_track})
-}))
-
-
-
-
+export const getCoreStore = create<CoreStoreProps>((set) => ({
+  first_launch: true,
+  current_track: null,
+  set_current_track: (current_track) => set({ current_track }),
+  theme: savedTheme,
+  setTheme: (theme) => {
+    localStorage.setItem(THEME_KEY, theme);
+    set({ theme });
+  },
+}));

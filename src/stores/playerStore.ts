@@ -29,7 +29,7 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
   is_playing: false,
   current_time: 0,
   duration: 0,
-  volume: Number(localStorage.getItem(VOLUME_KEY)),
+  volume: Number(localStorage.getItem(VOLUME_KEY) ?? 0.7),
   queue : [],
   current_index : 0,
 

@@ -34,6 +34,35 @@ export function AppLayout() {
     changeVolumeTo(Number(localStorage.getItem(VOLUME_KEY)))
   } , [])
 
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.code === "Space" || e.key === "MediaPlayPause") {
+        if (!usePlayerStore.getState().current_track) return;
+        e.preventDefault();
+        HandleTogglePlay();
+      } else if (e.key === "ArrowRight" || e.key === "MediaTrackNext") {
+        e.preventDefault();
+        HandleNext();
+      } else if (e.key === "ArrowLeft" || e.key === "MediaTrackPrevious") {
+        e.preventDefault();
+        HandlePrevious();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
 
 
 

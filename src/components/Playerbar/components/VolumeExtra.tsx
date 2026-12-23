@@ -1,5 +1,5 @@
 import { Volume2 } from "lucide-react";
-import { ChangeEvent, CSSProperties, useEffect, useState } from "react";
+import { ChangeEvent, CSSProperties, useState } from "react";
 import { handleVolumeChange } from "../../../services/handlers";
 import { usePlayerStore } from "../../../stores/playerStore";
 
